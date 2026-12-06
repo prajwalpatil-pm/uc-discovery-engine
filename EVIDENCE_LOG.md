@@ -57,3 +57,24 @@ Add your own corrections here after you edit `golden_human.xlsx`.
 - **City:** Reddit rows from city subreddits (1,061 of 1,293) get the city from the subreddit by code (`city_source=subreddit`). It is metadata, not a model guess. Store reviews have no location, so `unclear` stays honest there.
 - **Service category and city for Reddit comments:** the model now also receives the subreddit and the thread title (taken from the permalink) as background. Quotes must still come from the comment text.
 - **Household, tenure, discovery channel, off-app alternative, repeat trigger:** posts rarely say these. They are reported as descriptive, with a coverage figure (share of items where a value was found) in place of a kappa that only reflects both sides saying `unclear`.
+
+## 6. Full labelling run (all 1,810 classifiable rows)
+
+- **Labeller:** Claude Sonnet via 12 subagent batches of about 150 rows, same codebook and prompt (`data/claude_batches/PROMPT.md`, generated from `schema.py`). Every label passes the same validator as the Groq path (allowed values, exact-quote check, max 25 words). Result: **1,805 valid, 5 failed (0.3%)**, all failures being quotes that were not exact copies. Failed rows are counted, never hidden.
+- **Why not the free Groq model alone:** on 45 test rows labelled by both, `gpt-oss-20b` matched Claude 90% on `relevant` but only 49% on `service_category` and `reviewer_type`, and failed validation on 13% of rows. Groq stays as a free first pass for new scans; Claude re-labels a 5% sample to monitor drift.
+- **Cross-model reliability (Groq `gpt-oss-120b` v3 vs Claude, 123 overlapping rows):** relevant 79%, reviewer_type 75%, trigger_event 68%, service_category 61%, rebook_platform 67%, rebook_evidence 86%, barrier_primary 72%, off_app_alternative 89%, repeat_trigger 92%. Two strong models disagree on about a third of the rebooking and service labels, so those fields carry real uncertainty and are reported with intervals.
+- **Relevance by source:** App Store 99% relevant (395 of 398), Play Store 97% (242 of 249), Reddit 38% (445 of 1,158). Most Reddit rows that name the brand are not first-hand customer experiences (deal posts, interview advice, general chatter).
+- **Relevant items:** 1,082 in total, of which 122 explicitly say they did not rebook on the platform, 96 say they did, 19 intend to.
+
+### Early findings (indicative; store reviews dominate and are complaint-skewed, star reweighting not yet applied)
+
+| Barrier (primary) | Share of relevant | Share of "did not rebook" (n=122) |
+|---|---|---|
+| no_show_or_delay | 14.0% (CI 12.1-16.2) | 24.6% |
+| quality | 12.8% (10.9-14.9) | 27.0% |
+| price | 12.4% (10.6-14.5) | 13.9% |
+| support_or_refund | 10.0% (8.3-11.9) | 18.0% |
+| trust_or_safety | 7.2% (5.8-8.9) | 7.4% |
+| app_hassle | 5.0% (3.8-6.5) | 3.3% |
+
+Lower bounds on leakage (customers who left are mostly invisible): 13.7% of relevant items name an off-app alternative, rising to 34% (CI 27-43%) among those who say they did not rebook; only 0.5% say they rehired the same professional directly, which is a floor, not an estimate.

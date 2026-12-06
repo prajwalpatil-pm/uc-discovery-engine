@@ -1,7 +1,7 @@
 measure,n_hit,n_base,share_pct,ci_low,ci_high,flag
-rebook_platform=yes,6,22,27.3,13.2,48.2,
-rebook_platform=intends,0,22,0.0,0.0,14.9,
-rebook_platform=no,14,22,63.6,43.0,80.3,
-same_pro_offline=yes (lower bound),0,22,0.0,0.0,14.9,
-off_app_alternative given (lower bound),0,22,0.0,0.0,14.9,
-among rebook=no: off_app_alternative given,0,14,0.0,0.0,21.5,
+rebook_platform=yes,96,1082,8.9,7.3,10.7,
+rebook_platform=intends,19,1082,1.8,1.1,2.7,
+rebook_platform=no,122,1082,11.3,9.5,13.3,
+same_pro_offline=yes (lower bound),5,1082,0.5,0.2,1.1,
+off_app_alternative given (lower bound),148,1082,13.7,11.8,15.9,
+among rebook=no: off_app_alternative given,42,122,34.4,26.6,43.2,

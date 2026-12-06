@@ -1,37 +1,85 @@
 split,group,barrier,n_hit,n_base,share_pct,ci_low,ci_high,flag
-trigger_event,incident,none,2,6,33.3,9.7,70.0,low n
-trigger_event,incident,support_or_refund,1,6,16.7,3.0,56.4,low n
-trigger_event,incident,no_show_or_delay,1,6,16.7,3.0,56.4,low n
-trigger_event,incident,trust_or_safety,1,6,16.7,3.0,56.4,low n
-trigger_event,incident,quality,1,6,16.7,3.0,56.4,low n
-trigger_event,routine,none,6,6,100.0,61.0,100.0,low n
-trigger_event,unclear,price,2,10,20.0,5.7,51.0,
-trigger_event,unclear,no_show_or_delay,2,10,20.0,5.7,51.0,
-trigger_event,unclear,app_hassle,2,10,20.0,5.7,51.0,
-trigger_event,unclear,support_or_refund,1,10,10.0,1.8,40.4,
-trigger_event,unclear,none,1,10,10.0,1.8,40.4,
-trigger_event,unclear,trust_or_safety,1,10,10.0,1.8,40.4,
-trigger_event,unclear,quality,1,10,10.0,1.8,40.4,
-band,1-2,support_or_refund,2,8,25.0,7.1,59.1,low n
-band,1-2,app_hassle,2,8,25.0,7.1,59.1,low n
-band,1-2,no_show_or_delay,2,8,25.0,7.1,59.1,low n
-band,1-2,price,1,8,12.5,2.2,47.1,low n
-band,1-2,trust_or_safety,1,8,12.5,2.2,47.1,low n
-band,3,quality,1,1,100.0,20.7,100.0,low n
-band,4-5,none,5,7,71.4,35.9,91.8,low n
-band,4-5,no_show_or_delay,1,7,14.3,2.6,51.3,low n
-band,4-5,price,1,7,14.3,2.6,51.3,low n
-source,appstore,price,2,9,22.2,6.3,54.7,low n
-source,appstore,none,2,9,22.2,6.3,54.7,low n
-source,appstore,no_show_or_delay,2,9,22.2,6.3,54.7,low n
-source,appstore,support_or_refund,1,9,11.1,2.0,43.5,low n
-source,appstore,app_hassle,1,9,11.1,2.0,43.5,low n
-source,appstore,quality,1,9,11.1,2.0,43.5,low n
-source,playstore,none,3,7,42.9,15.8,75.0,low n
-source,playstore,trust_or_safety,1,7,14.3,2.6,51.3,low n
-source,playstore,no_show_or_delay,1,7,14.3,2.6,51.3,low n
-source,playstore,support_or_refund,1,7,14.3,2.6,51.3,low n
-source,playstore,app_hassle,1,7,14.3,2.6,51.3,low n
-source,reddit,none,4,6,66.7,30.0,90.3,low n
-source,reddit,trust_or_safety,1,6,16.7,3.0,56.4,low n
-source,reddit,quality,1,6,16.7,3.0,56.4,low n
+trigger_event,incident,no_show_or_delay,128,585,21.9,18.7,25.4,
+trigger_event,incident,quality,109,585,18.6,15.7,22.0,
+trigger_event,incident,support_or_refund,102,585,17.4,14.6,20.7,
+trigger_event,incident,trust_or_safety,73,585,12.5,10.0,15.4,
+trigger_event,incident,price,64,585,10.9,8.7,13.7,
+trigger_event,incident,none,41,585,7.0,5.2,9.4,
+trigger_event,incident,app_hassle,36,585,6.2,4.5,8.4,
+trigger_event,incident,unclear,25,585,4.3,2.9,6.2,
+trigger_event,incident,provider_changes,5,585,0.9,0.4,2.0,
+trigger_event,incident,took_offline,2,585,0.3,0.1,1.2,
+trigger_event,routine,none,134,210,63.8,57.1,70.0,
+trigger_event,routine,price,33,210,15.7,11.4,21.2,
+trigger_event,routine,quality,10,210,4.8,2.6,8.5,
+trigger_event,routine,no_show_or_delay,10,210,4.8,2.6,8.5,
+trigger_event,routine,unclear,7,210,3.3,1.6,6.7,
+trigger_event,routine,app_hassle,7,210,3.3,1.6,6.7,
+trigger_event,routine,took_offline,4,210,1.9,0.7,4.8,
+trigger_event,routine,provider_changes,2,210,1.0,0.3,3.4,
+trigger_event,routine,trust_or_safety,2,210,1.0,0.3,3.4,
+trigger_event,routine,support_or_refund,1,210,0.5,0.1,2.6,
+trigger_event,unclear,none,163,287,56.8,51.0,62.4,
+trigger_event,unclear,price,37,287,12.9,9.5,17.3,
+trigger_event,unclear,unclear,33,287,11.5,8.3,15.7,
+trigger_event,unclear,quality,19,287,6.6,4.3,10.1,
+trigger_event,unclear,no_show_or_delay,14,287,4.9,2.9,8.0,
+trigger_event,unclear,app_hassle,11,287,3.8,2.2,6.7,
+trigger_event,unclear,support_or_refund,5,287,1.7,0.7,4.0,
+trigger_event,unclear,trust_or_safety,3,287,1.0,0.4,3.0,
+trigger_event,unclear,took_offline,1,287,0.3,0.1,1.9,
+trigger_event,unclear,provider_changes,1,287,0.3,0.1,1.9,
+band,1-2,no_show_or_delay,102,350,29.1,24.6,34.1,
+band,1-2,support_or_refund,76,350,21.7,17.7,26.3,
+band,1-2,quality,57,350,16.3,12.8,20.5,
+band,1-2,price,57,350,16.3,12.8,20.5,
+band,1-2,app_hassle,32,350,9.1,6.6,12.6,
+band,1-2,trust_or_safety,16,350,4.6,2.8,7.3,
+band,1-2,unclear,7,350,2.0,1.0,4.1,
+band,1-2,none,2,350,0.6,0.2,2.1,
+band,1-2,provider_changes,1,350,0.3,0.1,1.6,
+band,3,price,8,36,22.2,11.7,38.1,
+band,3,no_show_or_delay,7,36,19.4,9.8,35.0,
+band,3,app_hassle,5,36,13.9,6.1,28.7,
+band,3,support_or_refund,5,36,13.9,6.1,28.7,
+band,3,quality,5,36,13.9,6.1,28.7,
+band,3,unclear,2,36,5.6,1.5,18.1,
+band,3,trust_or_safety,2,36,5.6,1.5,18.1,
+band,3,none,1,36,2.8,0.5,14.2,
+band,3,provider_changes,1,36,2.8,0.5,14.2,
+band,4-5,none,193,251,76.9,71.3,81.7,
+band,4-5,price,19,251,7.6,4.9,11.5,
+band,4-5,quality,10,251,4.0,2.2,7.2,
+band,4-5,app_hassle,9,251,3.6,1.9,6.7,
+band,4-5,no_show_or_delay,7,251,2.8,1.4,5.6,
+band,4-5,unclear,6,251,2.4,1.1,5.1,
+band,4-5,support_or_refund,5,251,2.0,0.9,4.6,
+band,4-5,provider_changes,2,251,0.8,0.2,2.9,
+source,appstore,none,128,395,32.4,28.0,37.2,
+source,appstore,no_show_or_delay,76,395,19.2,15.7,23.4,
+source,appstore,price,49,395,12.4,9.5,16.0,
+source,appstore,support_or_refund,47,395,11.9,9.1,15.5,
+source,appstore,quality,41,395,10.4,7.7,13.8,
+source,appstore,app_hassle,31,395,7.8,5.6,10.9,
+source,appstore,trust_or_safety,11,395,2.8,1.6,4.9,
+source,appstore,unclear,10,395,2.5,1.4,4.6,
+source,appstore,provider_changes,2,395,0.5,0.1,1.8,
+source,playstore,none,68,242,28.1,22.8,34.1,
+source,playstore,no_show_or_delay,40,242,16.5,12.4,21.7,
+source,playstore,support_or_refund,39,242,16.1,12.0,21.3,
+source,playstore,price,35,242,14.5,10.6,19.4,
+source,playstore,quality,31,242,12.8,9.2,17.6,
+source,playstore,app_hassle,15,242,6.2,3.8,10.0,
+source,playstore,trust_or_safety,7,242,2.9,1.4,5.8,
+source,playstore,unclear,5,242,2.1,0.9,4.7,
+source,playstore,provider_changes,2,242,0.8,0.2,3.0,
+source,reddit,none,142,445,31.9,27.7,36.4,
+source,reddit,quality,66,445,14.8,11.8,18.4,
+source,reddit,trust_or_safety,60,445,13.5,10.6,17.0,
+source,reddit,price,50,445,11.2,8.6,14.5,
+source,reddit,unclear,50,445,11.2,8.6,14.5,
+source,reddit,no_show_or_delay,36,445,8.1,5.9,11.0,
+source,reddit,support_or_refund,22,445,4.9,3.3,7.4,
+source,reddit,app_hassle,8,445,1.8,0.9,3.5,
+source,reddit,took_offline,7,445,1.6,0.8,3.2,
+source,reddit,provider_changes,4,445,0.9,0.4,2.3,

@@ -1,106 +1,219 @@
 field,group,value,n_hit,n_base,share_pct,ci_low,ci_high,flag
-reviewer_type,all,unclear,16,22,72.7,51.8,86.8,
-reviewer_type,all,first_time,2,22,9.1,2.5,27.8,
-reviewer_type,all,ex_customer,2,22,9.1,2.5,27.8,
-reviewer_type,all,repeat,1,22,4.5,0.8,21.8,
-reviewer_type,all,long_term,1,22,4.5,0.8,21.8,
-reviewer_type,appstore,unclear,7,9,77.8,45.3,93.7,low n
-reviewer_type,appstore,repeat,1,9,11.1,2.0,43.5,low n
-reviewer_type,appstore,long_term,1,9,11.1,2.0,43.5,low n
-reviewer_type,playstore,unclear,5,7,71.4,35.9,91.8,low n
-reviewer_type,playstore,first_time,1,7,14.3,2.6,51.3,low n
-reviewer_type,playstore,ex_customer,1,7,14.3,2.6,51.3,low n
-reviewer_type,reddit,unclear,4,6,66.7,30.0,90.3,low n
-reviewer_type,reddit,first_time,1,6,16.7,3.0,56.4,low n
-reviewer_type,reddit,ex_customer,1,6,16.7,3.0,56.4,low n
-trigger_event,all,unclear,10,22,45.5,26.9,65.3,
-trigger_event,all,routine,6,22,27.3,13.2,48.2,
-trigger_event,all,incident,6,22,27.3,13.2,48.2,
-trigger_event,appstore,unclear,6,9,66.7,35.4,87.9,low n
-trigger_event,appstore,routine,2,9,22.2,6.3,54.7,low n
-trigger_event,appstore,incident,1,9,11.1,2.0,43.5,low n
-trigger_event,playstore,unclear,4,7,57.1,25.0,84.2,low n
-trigger_event,playstore,incident,3,7,42.9,15.8,75.0,low n
-trigger_event,reddit,routine,4,6,66.7,30.0,90.3,low n
-trigger_event,reddit,incident,2,6,33.3,9.7,70.0,low n
-service_category,all,other,14,22,63.6,43.0,80.3,
-service_category,all,multiple,3,22,13.6,4.7,33.3,
-service_category,all,ac_appliance,2,22,9.1,2.5,27.8,
-service_category,all,cleaning,2,22,9.1,2.5,27.8,
-service_category,all,electrician,1,22,4.5,0.8,21.8,
-service_category,appstore,other,6,9,66.7,35.4,87.9,low n
-service_category,appstore,multiple,3,9,33.3,12.1,64.6,low n
-service_category,playstore,other,6,7,85.7,48.7,97.4,low n
-service_category,playstore,ac_appliance,1,7,14.3,2.6,51.3,low n
-service_category,reddit,cleaning,2,6,33.3,9.7,70.0,low n
-service_category,reddit,other,2,6,33.3,9.7,70.0,low n
-service_category,reddit,ac_appliance,1,6,16.7,3.0,56.4,low n
-service_category,reddit,electrician,1,6,16.7,3.0,56.4,low n
-city,all,unclear,17,22,77.3,56.6,89.9,
-city,all,delhi_ncr,2,22,9.1,2.5,27.8,
-city,all,mumbai,1,22,4.5,0.8,21.8,
-city,all,pune,1,22,4.5,0.8,21.8,
-city,all,hyderabad,1,22,4.5,0.8,21.8,
-city,appstore,unclear,9,9,100.0,70.1,100.0,low n
-city,playstore,unclear,7,7,100.0,64.6,100.0,low n
-city,reddit,delhi_ncr,2,6,33.3,9.7,70.0,low n
-city,reddit,unclear,1,6,16.7,3.0,56.4,low n
-city,reddit,mumbai,1,6,16.7,3.0,56.4,low n
-city,reddit,pune,1,6,16.7,3.0,56.4,low n
-city,reddit,hyderabad,1,6,16.7,3.0,56.4,low n
-rebook_platform,all,no,14,22,63.6,43.0,80.3,
-rebook_platform,all,yes,6,22,27.3,13.2,48.2,
-rebook_platform,all,unclear,2,22,9.1,2.5,27.8,
-rebook_platform,appstore,no,7,9,77.8,45.3,93.7,low n
-rebook_platform,appstore,yes,2,9,22.2,6.3,54.7,low n
-rebook_platform,playstore,no,4,7,57.1,25.0,84.2,low n
-rebook_platform,playstore,yes,2,7,28.6,8.2,64.1,low n
-rebook_platform,playstore,unclear,1,7,14.3,2.6,51.3,low n
-rebook_platform,reddit,no,3,6,50.0,18.8,81.2,low n
-rebook_platform,reddit,yes,2,6,33.3,9.7,70.0,low n
-rebook_platform,reddit,unclear,1,6,16.7,3.0,56.4,low n
-rebook_same_pro_offline,all,unclear,22,22,100.0,85.1,100.0,
-rebook_same_pro_offline,appstore,unclear,9,9,100.0,70.1,100.0,low n
-rebook_same_pro_offline,playstore,unclear,7,7,100.0,64.6,100.0,low n
-rebook_same_pro_offline,reddit,unclear,6,6,100.0,61.0,100.0,low n
-rebook_evidence,all,none,16,22,72.7,51.8,86.8,
-rebook_evidence,all,implied,6,22,27.3,13.2,48.2,
-rebook_evidence,appstore,none,7,9,77.8,45.3,93.7,low n
-rebook_evidence,appstore,implied,2,9,22.2,6.3,54.7,low n
-rebook_evidence,playstore,none,5,7,71.4,35.9,91.8,low n
-rebook_evidence,playstore,implied,2,7,28.6,8.2,64.1,low n
-rebook_evidence,reddit,none,4,6,66.7,30.0,90.3,low n
-rebook_evidence,reddit,implied,2,6,33.3,9.7,70.0,low n
-barrier_primary,all,none,9,22,40.9,23.3,61.3,
-barrier_primary,all,no_show_or_delay,3,22,13.6,4.7,33.3,
-barrier_primary,all,price,2,22,9.1,2.5,27.8,
-barrier_primary,all,support_or_refund,2,22,9.1,2.5,27.8,
-barrier_primary,all,app_hassle,2,22,9.1,2.5,27.8,
-barrier_primary,all,trust_or_safety,2,22,9.1,2.5,27.8,
-barrier_primary,all,quality,2,22,9.1,2.5,27.8,
-barrier_primary,appstore,price,2,9,22.2,6.3,54.7,low n
-barrier_primary,appstore,none,2,9,22.2,6.3,54.7,low n
-barrier_primary,appstore,no_show_or_delay,2,9,22.2,6.3,54.7,low n
-barrier_primary,appstore,support_or_refund,1,9,11.1,2.0,43.5,low n
-barrier_primary,appstore,app_hassle,1,9,11.1,2.0,43.5,low n
-barrier_primary,appstore,quality,1,9,11.1,2.0,43.5,low n
-barrier_primary,playstore,none,3,7,42.9,15.8,75.0,low n
-barrier_primary,playstore,trust_or_safety,1,7,14.3,2.6,51.3,low n
-barrier_primary,playstore,no_show_or_delay,1,7,14.3,2.6,51.3,low n
-barrier_primary,playstore,support_or_refund,1,7,14.3,2.6,51.3,low n
-barrier_primary,playstore,app_hassle,1,7,14.3,2.6,51.3,low n
-barrier_primary,reddit,none,4,6,66.7,30.0,90.3,low n
-barrier_primary,reddit,trust_or_safety,1,6,16.7,3.0,56.4,low n
-barrier_primary,reddit,quality,1,6,16.7,3.0,56.4,low n
-off_app_alternative,all,unclear,22,22,100.0,85.1,100.0,
-off_app_alternative,appstore,unclear,9,9,100.0,70.1,100.0,low n
-off_app_alternative,playstore,unclear,7,7,100.0,64.6,100.0,low n
-off_app_alternative,reddit,unclear,6,6,100.0,61.0,100.0,low n
-repeat_trigger,all,unclear,16,22,72.7,51.8,86.8,
-repeat_trigger,all,recurring_need,6,22,27.3,13.2,48.2,
-repeat_trigger,appstore,unclear,7,9,77.8,45.3,93.7,low n
-repeat_trigger,appstore,recurring_need,2,9,22.2,6.3,54.7,low n
-repeat_trigger,playstore,unclear,5,7,71.4,35.9,91.8,low n
-repeat_trigger,playstore,recurring_need,2,7,28.6,8.2,64.1,low n
-repeat_trigger,reddit,unclear,4,6,66.7,30.0,90.3,low n
-repeat_trigger,reddit,recurring_need,2,6,33.3,9.7,70.0,low n
+reviewer_type,all,unclear,649,1082,60.0,57.0,62.9,
+reviewer_type,all,repeat,190,1082,17.6,15.4,19.9,
+reviewer_type,all,first_time,92,1082,8.5,7.0,10.3,
+reviewer_type,all,ex_customer,58,1082,5.4,4.2,6.9,
+reviewer_type,all,long_term,50,1082,4.6,3.5,6.0,
+reviewer_type,all,non_customer,42,1082,3.9,2.9,5.2,
+reviewer_type,all,provider,1,1082,0.1,0.0,0.5,
+reviewer_type,appstore,unclear,264,395,66.8,62.0,71.3,
+reviewer_type,appstore,repeat,59,395,14.9,11.8,18.8,
+reviewer_type,appstore,first_time,27,395,6.8,4.7,9.8,
+reviewer_type,appstore,ex_customer,21,395,5.3,3.5,8.0,
+reviewer_type,appstore,long_term,20,395,5.1,3.3,7.7,
+reviewer_type,appstore,non_customer,3,395,0.8,0.3,2.2,
+reviewer_type,appstore,provider,1,395,0.3,0.0,1.4,
+reviewer_type,playstore,unclear,173,242,71.5,65.5,76.8,
+reviewer_type,playstore,repeat,33,242,13.6,9.9,18.5,
+reviewer_type,playstore,first_time,17,242,7.0,4.4,11.0,
+reviewer_type,playstore,ex_customer,13,242,5.4,3.2,9.0,
+reviewer_type,playstore,long_term,5,242,2.1,0.9,4.7,
+reviewer_type,playstore,non_customer,1,242,0.4,0.1,2.3,
+reviewer_type,reddit,unclear,212,445,47.6,43.0,52.3,
+reviewer_type,reddit,repeat,98,445,22.0,18.4,26.1,
+reviewer_type,reddit,first_time,48,445,10.8,8.2,14.0,
+reviewer_type,reddit,non_customer,38,445,8.5,6.3,11.5,
+reviewer_type,reddit,long_term,25,445,5.6,3.8,8.2,
+reviewer_type,reddit,ex_customer,24,445,5.4,3.7,7.9,
+trigger_event,all,incident,585,1082,54.1,51.1,57.0,
+trigger_event,all,unclear,287,1082,26.5,24.0,29.2,
+trigger_event,all,routine,210,1082,19.4,17.2,21.9,
+trigger_event,appstore,incident,198,395,50.1,45.2,55.0,
+trigger_event,appstore,unclear,135,395,34.2,29.7,39.0,
+trigger_event,appstore,routine,62,395,15.7,12.4,19.6,
+trigger_event,playstore,incident,144,242,59.5,53.2,65.5,
+trigger_event,playstore,unclear,76,242,31.4,25.9,37.5,
+trigger_event,playstore,routine,22,242,9.1,6.1,13.4,
+trigger_event,reddit,incident,243,445,54.6,50.0,59.2,
+trigger_event,reddit,routine,126,445,28.3,24.3,32.7,
+trigger_event,reddit,unclear,76,445,17.1,13.9,20.9,
+service_category,all,unclear,350,1082,32.3,29.6,35.2,
+service_category,all,cleaning,239,1082,22.1,19.7,24.7,
+service_category,all,ac_appliance,190,1082,17.6,15.4,19.9,
+service_category,all,other,87,1082,8.0,6.6,9.8,
+service_category,all,salon_beauty,66,1082,6.1,4.8,7.7,
+service_category,all,pest_control,43,1082,4.0,3.0,5.3,
+service_category,all,painting_carpentry,43,1082,4.0,3.0,5.3,
+service_category,all,multiple,41,1082,3.8,2.8,5.1,
+service_category,all,plumbing,14,1082,1.3,0.8,2.2,
+service_category,all,electrician,9,1082,0.8,0.4,1.6,
+service_category,appstore,unclear,198,395,50.1,45.2,55.0,
+service_category,appstore,cleaning,81,395,20.5,16.8,24.8,
+service_category,appstore,ac_appliance,33,395,8.4,6.0,11.5,
+service_category,appstore,other,27,395,6.8,4.7,9.8,
+service_category,appstore,multiple,21,395,5.3,3.5,8.0,
+service_category,appstore,salon_beauty,20,395,5.1,3.3,7.7,
+service_category,appstore,painting_carpentry,11,395,2.8,1.6,4.9,
+service_category,appstore,electrician,2,395,0.5,0.1,1.8,
+service_category,appstore,plumbing,2,395,0.5,0.1,1.8,
+service_category,playstore,unclear,124,242,51.2,45.0,57.5,
+service_category,playstore,cleaning,43,242,17.8,13.5,23.1,
+service_category,playstore,ac_appliance,32,242,13.2,9.5,18.1,
+service_category,playstore,other,21,242,8.7,5.7,12.9,
+service_category,playstore,multiple,5,242,2.1,0.9,4.7,
+service_category,playstore,painting_carpentry,5,242,2.1,0.9,4.7,
+service_category,playstore,salon_beauty,4,242,1.7,0.6,4.2,
+service_category,playstore,plumbing,4,242,1.7,0.6,4.2,
+service_category,playstore,pest_control,3,242,1.2,0.4,3.6,
+service_category,playstore,electrician,1,242,0.4,0.1,2.3,
+service_category,reddit,ac_appliance,125,445,28.1,24.1,32.4,
+service_category,reddit,cleaning,115,445,25.8,22.0,30.1,
+service_category,reddit,salon_beauty,42,445,9.4,7.1,12.5,
+service_category,reddit,pest_control,40,445,9.0,6.7,12.0,
+service_category,reddit,other,39,445,8.8,6.5,11.8,
+service_category,reddit,unclear,28,445,6.3,4.4,8.9,
+service_category,reddit,painting_carpentry,27,445,6.1,4.2,8.7,
+service_category,reddit,multiple,15,445,3.4,2.1,5.5,
+service_category,reddit,plumbing,8,445,1.8,0.9,3.5,
+service_category,reddit,electrician,6,445,1.3,0.6,2.9,
+city,all,unclear,690,1082,63.8,60.9,66.6,
+city,all,delhi_ncr,115,1082,10.6,8.9,12.6,
+city,all,bengaluru,66,1082,6.1,4.8,7.7,
+city,all,hyderabad,65,1082,6.0,4.7,7.6,
+city,all,mumbai,64,1082,5.9,4.7,7.5,
+city,all,chennai,37,1082,3.4,2.5,4.7,
+city,all,pune,37,1082,3.4,2.5,4.7,
+city,all,other_india,8,1082,0.7,0.4,1.5,
+city,appstore,unclear,387,395,98.0,96.1,99.0,
+city,appstore,other_india,3,395,0.8,0.3,2.2,
+city,appstore,mumbai,2,395,0.5,0.1,1.8,
+city,appstore,bengaluru,1,395,0.3,0.0,1.4,
+city,appstore,pune,1,395,0.3,0.0,1.4,
+city,appstore,delhi_ncr,1,395,0.3,0.0,1.4,
+city,playstore,unclear,235,242,97.1,94.2,98.6,
+city,playstore,mumbai,2,242,0.8,0.2,3.0,
+city,playstore,other_india,2,242,0.8,0.2,3.0,
+city,playstore,bengaluru,1,242,0.4,0.1,2.3,
+city,playstore,delhi_ncr,1,242,0.4,0.1,2.3,
+city,playstore,hyderabad,1,242,0.4,0.1,2.3,
+city,reddit,delhi_ncr,113,445,25.4,21.6,29.6,
+city,reddit,unclear,68,445,15.3,12.2,18.9,
+city,reddit,hyderabad,64,445,14.4,11.4,17.9,
+city,reddit,bengaluru,64,445,14.4,11.4,17.9,
+city,reddit,mumbai,60,445,13.5,10.6,17.0,
+city,reddit,chennai,37,445,8.3,6.1,11.3,
+city,reddit,pune,36,445,8.1,5.9,11.0,
+city,reddit,other_india,3,445,0.7,0.2,2.0,
+rebook_platform,all,unclear,845,1082,78.1,75.5,80.5,
+rebook_platform,all,no,122,1082,11.3,9.5,13.3,
+rebook_platform,all,yes,96,1082,8.9,7.3,10.7,
+rebook_platform,all,intends,19,1082,1.8,1.1,2.7,
+rebook_platform,appstore,unclear,326,395,82.5,78.5,86.0,
+rebook_platform,appstore,no,41,395,10.4,7.7,13.8,
+rebook_platform,appstore,yes,27,395,6.8,4.7,9.8,
+rebook_platform,appstore,intends,1,395,0.3,0.0,1.4,
+rebook_platform,playstore,unclear,194,242,80.2,74.7,84.7,
+rebook_platform,playstore,no,33,242,13.6,9.9,18.5,
+rebook_platform,playstore,yes,10,242,4.1,2.3,7.4,
+rebook_platform,playstore,intends,5,242,2.1,0.9,4.7,
+rebook_platform,reddit,unclear,325,445,73.0,68.7,76.9,
+rebook_platform,reddit,yes,59,445,13.3,10.4,16.7,
+rebook_platform,reddit,no,48,445,10.8,8.2,14.0,
+rebook_platform,reddit,intends,13,445,2.9,1.7,4.9,
+rebook_same_pro_offline,all,unclear,1076,1082,99.4,98.8,99.7,
+rebook_same_pro_offline,all,yes,5,1082,0.5,0.2,1.1,
+rebook_same_pro_offline,all,no,1,1082,0.1,0.0,0.5,
+rebook_same_pro_offline,appstore,unclear,395,395,100.0,99.0,100.0,
+rebook_same_pro_offline,playstore,unclear,242,242,100.0,98.4,100.0,
+rebook_same_pro_offline,reddit,unclear,439,445,98.7,97.1,99.4,
+rebook_same_pro_offline,reddit,yes,5,445,1.1,0.5,2.6,
+rebook_same_pro_offline,reddit,no,1,445,0.2,0.0,1.3,
+rebook_evidence,all,none,835,1082,77.2,74.6,79.6,
+rebook_evidence,all,implied,156,1082,14.4,12.5,16.6,
+rebook_evidence,all,explicit,91,1082,8.4,6.9,10.2,
+rebook_evidence,appstore,none,324,395,82.0,77.9,85.5,
+rebook_evidence,appstore,implied,38,395,9.6,7.1,12.9,
+rebook_evidence,appstore,explicit,33,395,8.4,6.0,11.5,
+rebook_evidence,playstore,none,192,242,79.3,73.8,84.0,
+rebook_evidence,playstore,implied,34,242,14.0,10.2,19.0,
+rebook_evidence,playstore,explicit,16,242,6.6,4.1,10.5,
+rebook_evidence,reddit,none,319,445,71.7,67.3,75.7,
+rebook_evidence,reddit,implied,84,445,18.9,15.5,22.8,
+rebook_evidence,reddit,explicit,42,445,9.4,7.1,12.5,
+barrier_primary,all,none,338,1082,31.2,28.5,34.1,
+barrier_primary,all,no_show_or_delay,152,1082,14.0,12.1,16.2,
+barrier_primary,all,quality,138,1082,12.8,10.9,14.9,
+barrier_primary,all,price,134,1082,12.4,10.6,14.5,
+barrier_primary,all,support_or_refund,108,1082,10.0,8.3,11.9,
+barrier_primary,all,trust_or_safety,78,1082,7.2,5.8,8.9,
+barrier_primary,all,unclear,65,1082,6.0,4.7,7.6,
+barrier_primary,all,app_hassle,54,1082,5.0,3.8,6.5,
+barrier_primary,all,provider_changes,8,1082,0.7,0.4,1.5,
+barrier_primary,all,took_offline,7,1082,0.6,0.3,1.3,
+barrier_primary,appstore,none,128,395,32.4,28.0,37.2,
+barrier_primary,appstore,no_show_or_delay,76,395,19.2,15.7,23.4,
+barrier_primary,appstore,price,49,395,12.4,9.5,16.0,
+barrier_primary,appstore,support_or_refund,47,395,11.9,9.1,15.5,
+barrier_primary,appstore,quality,41,395,10.4,7.7,13.8,
+barrier_primary,appstore,app_hassle,31,395,7.8,5.6,10.9,
+barrier_primary,appstore,trust_or_safety,11,395,2.8,1.6,4.9,
+barrier_primary,appstore,unclear,10,395,2.5,1.4,4.6,
+barrier_primary,appstore,provider_changes,2,395,0.5,0.1,1.8,
+barrier_primary,playstore,none,68,242,28.1,22.8,34.1,
+barrier_primary,playstore,no_show_or_delay,40,242,16.5,12.4,21.7,
+barrier_primary,playstore,support_or_refund,39,242,16.1,12.0,21.3,
+barrier_primary,playstore,price,35,242,14.5,10.6,19.4,
+barrier_primary,playstore,quality,31,242,12.8,9.2,17.6,
+barrier_primary,playstore,app_hassle,15,242,6.2,3.8,10.0,
+barrier_primary,playstore,trust_or_safety,7,242,2.9,1.4,5.8,
+barrier_primary,playstore,unclear,5,242,2.1,0.9,4.7,
+barrier_primary,playstore,provider_changes,2,242,0.8,0.2,3.0,
+barrier_primary,reddit,none,142,445,31.9,27.7,36.4,
+barrier_primary,reddit,quality,66,445,14.8,11.8,18.4,
+barrier_primary,reddit,trust_or_safety,60,445,13.5,10.6,17.0,
+barrier_primary,reddit,price,50,445,11.2,8.6,14.5,
+barrier_primary,reddit,unclear,50,445,11.2,8.6,14.5,
+barrier_primary,reddit,no_show_or_delay,36,445,8.1,5.9,11.0,
+barrier_primary,reddit,support_or_refund,22,445,4.9,3.3,7.4,
+barrier_primary,reddit,app_hassle,8,445,1.8,0.9,3.5,
+barrier_primary,reddit,took_offline,7,445,1.6,0.8,3.2,
+barrier_primary,reddit,provider_changes,4,445,0.9,0.4,2.3,
+off_app_alternative,all,unclear,924,1082,85.4,83.2,87.4,
+off_app_alternative,all,local_pro,68,1082,6.3,5.0,7.9,
+off_app_alternative,all,other_platform,61,1082,5.6,4.4,7.2,
+off_app_alternative,all,diy,14,1082,1.3,0.8,2.2,
+off_app_alternative,all,none,10,1082,0.9,0.5,1.7,
+off_app_alternative,all,neighbour_or_family,3,1082,0.3,0.1,0.8,
+off_app_alternative,all,whatsapp_or_society_group,2,1082,0.2,0.1,0.7,
+off_app_alternative,appstore,unclear,371,395,93.9,91.1,95.9,
+off_app_alternative,appstore,other_platform,15,395,3.8,2.3,6.2,
+off_app_alternative,appstore,local_pro,9,395,2.3,1.2,4.3,
+off_app_alternative,playstore,unclear,235,242,97.1,94.2,98.6,
+off_app_alternative,playstore,local_pro,4,242,1.7,0.6,4.2,
+off_app_alternative,playstore,other_platform,3,242,1.2,0.4,3.6,
+off_app_alternative,reddit,unclear,318,445,71.5,67.1,75.5,
+off_app_alternative,reddit,local_pro,55,445,12.4,9.6,15.7,
+off_app_alternative,reddit,other_platform,43,445,9.7,7.3,12.8,
+off_app_alternative,reddit,diy,14,445,3.1,1.9,5.2,
+off_app_alternative,reddit,none,10,445,2.2,1.2,4.1,
+off_app_alternative,reddit,neighbour_or_family,3,445,0.7,0.2,2.0,
+off_app_alternative,reddit,whatsapp_or_society_group,2,445,0.4,0.1,1.6,
+repeat_trigger,all,unclear,916,1082,84.7,82.4,86.7,
+repeat_trigger,all,recurring_need,98,1082,9.1,7.5,10.9,
+repeat_trigger,all,problem_came_back,48,1082,4.4,3.4,5.8,
+repeat_trigger,all,different_service,13,1082,1.2,0.7,2.0,
+repeat_trigger,all,reminder_or_offer,7,1082,0.6,0.3,1.3,
+repeat_trigger,appstore,unclear,355,395,89.9,86.5,92.5,
+repeat_trigger,appstore,recurring_need,26,395,6.6,4.5,9.5,
+repeat_trigger,appstore,problem_came_back,8,395,2.0,1.0,3.9,
+repeat_trigger,appstore,different_service,5,395,1.3,0.5,2.9,
+repeat_trigger,appstore,reminder_or_offer,1,395,0.3,0.0,1.4,
+repeat_trigger,playstore,unclear,225,242,93.0,89.0,95.6,
+repeat_trigger,playstore,problem_came_back,8,242,3.3,1.7,6.4,
+repeat_trigger,playstore,recurring_need,6,242,2.5,1.1,5.3,
+repeat_trigger,playstore,reminder_or_offer,3,242,1.2,0.4,3.6,
+repeat_trigger,reddit,unclear,336,445,75.5,71.3,79.3,
+repeat_trigger,reddit,recurring_need,66,445,14.8,11.8,18.4,
+repeat_trigger,reddit,problem_came_back,32,445,7.2,5.1,10.0,
+repeat_trigger,reddit,different_service,8,445,1.8,0.9,3.5,
+repeat_trigger,reddit,reminder_or_offer,3,445,0.7,0.2,2.0,
