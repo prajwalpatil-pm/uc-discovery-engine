@@ -63,7 +63,7 @@ def score(ai_path, holdout_only):
             j["barrier_primary"] = (j.get("barriers") or [UNCLEAR])[0]; ai[j["id"]] = j
     ids = [i for i, h in human.items() if i in ai and (h["holdout"] == "yes" or not holdout_only)]
     print(f"scored items: {len(ids)} of {len(human)} (AI failed/missing: {len(human) - len(ids)})")
-    print(f"{'field':26}{'N':>3}{'agree%':>8}{'kappa':>8}{'specific%':>11}")
+    print(f"{'field':26}{'N':>3}{'agree%':>8}{'kappa':>8}{'specific%':>11}{'cov_you%':>9}{'cov_AI%':>8}")
     for k in FIELD_NAMES:
         h = [human[i][k] or UNCLEAR for i in ids]; m = [ai[i][k] for i in ids]
         if not ids: break
@@ -72,7 +72,8 @@ def score(ai_path, holdout_only):
         kp = "n/a" if (k in HOLDOUT_FIELDS_SKIP or top >= 0.9) else (f"{kappa(h, m):.2f}" if kappa(h, m) is not None else "n/a")
         both = [(x, y) for x, y in zip(h, m) if x != UNCLEAR and y != UNCLEAR]
         sp = f"{100 * sum(x == y for x, y in both) / len(both):.0f} ({len(both)})" if both else "-"
-        print(f"{k:26}{len(ids):>3}{agree:>8.0f}{kp:>8}{sp:>11}")
+        cov = lambda v: 100 * sum(x not in (UNCLEAR, "none") for x in v) / len(v)  # share where a value was found
+        print(f"{k:26}{len(ids):>3}{agree:>8.0f}{kp:>8}{sp:>11}{cov(h):>9.0f}{cov(m):>8.0f}")
     print("\nDisagreements (id | field | you | AI):")
     for i in ids:
         for k in FIELD_NAMES:

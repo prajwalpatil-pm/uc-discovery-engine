@@ -1,0 +1,59 @@
+# Evidence Log: Urban Company Discovery Engine
+
+Public data only. No Urban Company logged-in pages, app scraping, or crawlers. Row text and usernames are not published; only ids, labels and short quotes are.
+
+## 1. Sources and volumes (Urban Company only)
+
+| Source | How obtained | Rows kept | Sent to LLM (>= 40 chars) | Short, counted but not classified |
+|---|---|---|---|---|
+| App Store (iOS id 1032480595, India) | Apple public review feed, saved pages | 494 | 398 | 96 |
+| Play Store (`com.urbanclap.urbanclap`, India, English) | `google-play-scraper`, newest 500 | 415 | 250 | 165 |
+| Reddit (posts and comments naming Urban Company) | Saved PullPush archive, whole-word brand match | 1,293 | 1,162 | 131 |
+| **Total** | | **2,202** | **1,810** | **392** |
+
+Dedupe: by id and by text hash (2,416 collected, 2,202 kept). Time windows: App Store 16 Oct to 28 Nov 2026, Play Store 25 Nov to 5 Dec 2026 (newest-first feeds), Reddit Mar 2021 to Oct 2026.
+Not used: Trustpilot and MouthShut (their robots rules forbid automated collection; manual paste via `inbox/` stays optional), YouTube (needs a key; optional).
+
+## 2. How the two biases are handled
+
+| Bias | What the engine does | Limit, stated plainly |
+|---|---|---|
+| Public posts over-represent bad experiences | Short rows are kept (not dropped), so happy one-liners stay in the counts. Star distribution is reported per store (`data/out/bias_baseline.csv`): 1-2 star share is 44% (App Store) and 42% (Play Store), 5-star 47% and 48%, so ratings are polarised, not just negative. Each post is tagged `trigger_event` (incident vs routine) and `reviewer_type`, so findings can be reported split by them and not as one pooled share. | The star baseline is our sample only; it has not yet been compared with the stores' published overall ratings. |
+| Customers who never came back leave no trace | `rebook_platform`, `rebook_same_pro_offline` and `off_app_alternative` capture people who left but said so. Any silent-churn figure will be reported as a lower bound. | Nobody who left silently is observable. Need-based Reddit searches (people asking for a plumber without naming the company) were considered and not run. |
+
+## 3. Golden set
+
+- 20 items, seeded sample (seed 42): 6 App Store, 6 Play Store, 8 Reddit; store reviews half low-star and half high-star. 8 items frozen as a hold-out before any prompt tuning; prompt changes used only the other 12.
+- **Labelling honesty:** the `relevant` field was labelled by hand. The other 13 fields were drafted by the AI assistant and then reviewed by the owner. In the saved file **0 of 260 cells were changed**, so agreement figures below compare two AI systems and are indicative, not an independent accuracy measure. Update this section after the owner's corrections.
+- Model: `openai/gpt-oss-120b` via Groq (the first-choice `llama-3.3-70b` is not offered on this key). Free-tier limits seen: 1,000 requests/day, 8,000 tokens/minute.
+
+| Field | v1 all 20 | v2 all 20 | v3 all 20 | v3 hold-out 8 |
+|---|---|---|---|---|
+| relevant | 50% | 75% | 80% (kappa 0.56) | 88% |
+| reviewer_type | 85% | 80% | 90% (kappa 0.71) | 75% |
+| rebook_platform | 65% | 50% | 65% (kappa 0.42) | 75% |
+| barrier_primary | 55% | 60% | 85% (kappa 0.80) | 100% |
+| trigger_event | 50% | 60% | 60% (kappa 0.23) | 62% |
+| rebook_evidence | 75% | 70% | 75% (kappa 0.34) | 38% |
+
+v1 = first prompt; v2 = relevance fix; v3 = v2 plus subreddit and thread-title context and city from subreddit. Tuning used only the 12 non-hold-out items; hold-out figures are therefore less optimistic than "all 20".
+The five `city` mismatches in v3 are cases where the code read the city from the subreddit and the draft label said `unclear` because the labeller had not looked at the subreddit. The classifier is right there; the label sheet should be updated.
+`rebook_platform` and `rebook_evidence` are the fields closest to the target metric and still the weakest (kappa 0.42 and 0.34). Sample size is 20, so each percentage moves by 5 points per item.
+
+## 4. Corrections log (AI output rejected or changed, and why)
+
+| # | What the AI did | Evidence | Fix |
+|---|---|---|---|
+| C1 | v1 marked clear first-hand reviews as `relevant=no` with high confidence while quoting them as evidence (10 of 20 disagreed with the label; examples `ios:14796289931`, `gp:2f4dd327...`, `gp:e26e0d55...`) | Quote present but relevant=no is self-contradictory | Rewrote the relevance question to count praise, bugs, availability, support and product issues as first-hand; added a check that rejects `relevant=no` with a quote. Relevance agreement 50% to 75%, hold-out too. |
+| C2 | v2 first run failed 6 of 20 rows: correct "not relevant" Reddit posts were rejected because the model filled other fields | Error: other fields not `unclear` or empty `barriers` | Enforced in code: when `relevant=no`, other fields are set to `unclear` and only the quote rule is checked. 0 failures after. |
+| C3 | Plan (not model output): drop texts under 40 chars | Short rows are often happy customers; dropping them would inflate the negative skew | Kept them in counts, skipped only the LLM call |
+| C4 | Plan: build crawlers for the unreachable sources | Trustpilot robots `Disallow: /` and 403; MouthShut blocks AI crawlers | No crawler. Manual paste only, if terms allow. |
+| C5 | Plan: ~95% of rows would be `unclear` for city, household, tenure, discovery channel | Golden set showed 100% agreement only because both sides said `unclear` | See section 5 |
+
+Add your own corrections here after you edit `golden_human.xlsx`.
+
+## 5. Always-unclear fields: what changed
+
+- **City:** Reddit rows from city subreddits (1,061 of 1,293) get the city from the subreddit by code (`city_source=subreddit`). It is metadata, not a model guess. Store reviews have no location, so `unclear` stays honest there.
+- **Service category and city for Reddit comments:** the model now also receives the subreddit and the thread title (taken from the permalink) as background. Quotes must still come from the comment text.
+- **Household, tenure, discovery channel, off-app alternative, repeat trigger:** posts rarely say these. They are reported as descriptive, with a coverage figure (share of items where a value was found) in place of a kappa that only reflects both sides saying `unclear`.

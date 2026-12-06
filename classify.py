@@ -16,6 +16,8 @@ from schema import FIELDS, FREE, UNCLEAR
 MODEL = "openai/gpt-oss-120b"  # llama-3.3-70b is not offered on this key
 URL = "https://api.groq.com/openai/v1/chat/completions"
 BATCH, TEXT_CAP, TPM = 12, 900, 8000
+SUB_CITY = {"bangalore": "bengaluru", "hyderabad": "hyderabad", "delhi": "delhi_ncr", "gurgaon": "delhi_ncr", "noida": "delhi_ncr",
+            "mumbai": "mumbai", "chennai": "chennai", "pune": "pune"}  # city subreddits: city is metadata, not a guess
 
 
 def system_prompt():
@@ -28,6 +30,7 @@ Fields:
 - unmet_need: {FREE["unmet_need"]}
 - evidence_quote: {FREE["evidence_quote"]}. Must be copied word for word from the text.
 - confidence: high | med | low
+"context" (subreddit and thread title) is background only: use it to work out service_category and city, but evidence_quote must still come from "text".
 rebook_platform=yes only if the writer says they booked again or are a repeat customer. Praise alone is not rebooking evidence."""
 
 
@@ -57,7 +60,7 @@ def check(item, text):
 
 def call(batch, note=""):
     msg = [{"role": "system", "content": system_prompt() + note},
-           {"role": "user", "content": json.dumps([{"id": r["id"], "text": r["text"][:TEXT_CAP]} for r in batch], ensure_ascii=False)}]
+           {"role": "user", "content": json.dumps([{"id": r["id"], "text": r["text"][:TEXT_CAP], "context": r.get("context", "")} for r in batch], ensure_ascii=False)}]
     body = json.dumps({"model": MODEL, "messages": msg, "temperature": 0, "max_tokens": 5000,
                        "reasoning_effort": "low", "response_format": {"type": "json_object"}}).encode()
     hdr = {"Authorization": "Bearer " + get_key("GROQ_API_KEY"), "Content-Type": "application/json", "User-Agent": "discovery-engine/0.1"}
@@ -99,6 +102,8 @@ def label(batch):
                 else:
                     if it["relevant"] == "no":  # enforce in code, not by asking the model
                         it = {**it, **{k: UNCLEAR for k in FIELDS}, "relevant": "no", "rebook_evidence": "none", "barriers": [UNCLEAR]}
+                    if it["city"] == UNCLEAR and r.get("query_or_sub", "").lower() in SUB_CITY:
+                        it = {**it, "city": SUB_CITY[r["query_or_sub"].lower()], "city_source": "subreddit"}
                     out[r["id"]] = {**it, "status": "ok"}; pending.pop(r["id"])
         note = "\nYour previous answer had errors for some ids. Fix them: " + json.dumps(errors)[:1500]
     for rid in pending:

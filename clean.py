@@ -3,12 +3,23 @@ Short rows stay: they are often happy customers, and dropping them would inflate
 import collections
 import csv
 import os
+import re
 
 MIN_CHARS, MAX_CHARS = 40, 1200
 rows = list(csv.DictReader(open("data/raw_text.csv", encoding="utf-8")))
 os.makedirs("data/out", exist_ok=True)
 
+def context(r):
+    """Reddit only: subreddit + thread title taken from the permalink slug (the text alone often lacks it)."""
+    if r["source"] != "reddit":
+        return ""
+    m = re.search(r"/comments/\w+/([^/]+)/", r["url"])
+    title = m.group(1).replace("_", " ") if m else ""
+    return f"r/{r['query_or_sub']}" + (f" | thread: {title}" if title and r["doc_type"] == "comment" else "")
+
+
 for r in rows:
+    r["context"] = context(r)
     r["text"] = r["text"][:MAX_CHARS]
     r["classify"] = "yes" if len(r["text"]) >= MIN_CHARS else "no"
 cols = list(rows[0].keys())
