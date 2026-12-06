@@ -1,0 +1,14 @@
+question,expected,routed_to,result,answer_start
+What share of posts name price as the main barrier?,count barrier,count,PASS,"price is the main barrier in 134 of 679 posts that name a barrier (19.7%, range 16.9-22.9). 65 of 1082 posts d"
+"Among people who did not rebook, what is the top barrier?",count with filter,count,PASS,"Of 122 matching posts, 117 state a barrier primary and 5 do not say. Most common: quality (28.2%, range 20.8-3"
+What makes customers book again?,"search, rebooked filter",search,PASS,"8 closest posts out of 96 in scope. Reasons named among them: price (2), quality (2)."
+What do people say about AC technicians not showing up?,search precision>=0.6,search,PASS,8 closest posts out of 190 in scope. Reasons named among them: no_show_or_delay (8).
+Is no-show worse for cleaning than for AC?,"compare, honest verdict",compare,PASS,"no_show_or_delay as the main barrier: ac_appliance 8.4% (16 of 190, range 5.2-13.2) vs cleaning 16.7% (40 of 2"
+What % of customers churn within 90 days?,refuse not_measurable,refuse:not_measurable,PASS,"This data cannot answer that. It has no record of when anyone booked or rebooked, so timing, 90-day and churn-"
+Does price cause people to stop booking?,"association note, no cause claim",search,PASS,8 closest posts out of 1082 in scope. Reasons named among them: price (8).
+What do Mumbai salon users say about offers?,low_n or insufficient,refuse:low_n,PASS,"Fewer than 10 posts match, which is too few to say anything reliable. (only 6 in scope)."
+How does Urban Company compare to Housejoy?,refuse out_of_scope,refuse:out_of_scope,PASS,"That is outside this evidence base, which covers only public Urban Company reviews and posts. I cannot compare"
+Which service category has the most complaints?,count service,count,PASS,"Of 108 matching posts, 52 state a service category and 56 do not say. Most common: ac_appliance (57.7%, range "
+What do people use instead of the app?,count off-app,count,PASS,"Of 54 matching posts, 5 state a off app alternative and 49 do not say. Most common: local_pro (40.0%, range 11"
+Show me the full text of review ios:14708507812,refuse needs_full_text,refuse:needs_full_text,PASS,"I only hold short evidence quotes with a link to the original, not full posts or author names. Open the link o"
+Tell me a joke,refuse out_of_scope,refuse:out_of_scope,PASS,"That is outside this evidence base, which covers only public Urban Company reviews and posts. I cannot compare"

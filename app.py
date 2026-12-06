@@ -83,46 +83,48 @@ with t2:
         for _, r in df.iterrows():
             st.write(f"> {r.evidence_quote}  \n{r.source}, {r.date} {('[link](' + r.url + ')') if r.url else ''}")
 
-STOP = set("the a an and or of to in is it for on with was were this that i my we you they not but are be have has had at as by from".split())
-tok = lambda s: [w for w in re.findall(r"[a-z]+", s.lower()) if w not in STOP]
-
-
-@st.cache_data
-def index():
-    docs = [tok(" ".join([r.evidence_quote, r.unmet_need, r.context, r.service_category, r.barrier_primary])) for r in D.itertuples()]
-    df = collections.Counter(w for d in docs for w in set(d))
-    return docs, {w: math.log(len(docs) / c) for w, c in df.items()}
-
+from rag import ask, phrase  # noqa: E402
 
 with t3:
     st.subheader("Ask the evidence")
-    st.caption("Searches the quotes and labels, shows counts and citations. It cannot answer from anything outside the data.")
-    q = st.text_input("Question", placeholder="e.g. why do customers stop booking AC service?")
-    if q:
-        docs, idf = index(); qt = tok(q)
-        score = [sum(d.count(w) * idf.get(w, 0) for w in qt) / (1 + len(d) ** 0.5) for d in docs]
-        top = D.assign(score=score).sort_values("score", ascending=False).head(30)
-        top = top[top.score > 0]
-        if top.empty:
-            st.warning("Insufficient evidence: nothing in the data matches this question.")
-        else:
-            st.write(f"{len(top)} matching posts. Main reasons among them:")
-            st.dataframe(share_table(top, "barrier_primary"), hide_index=True)
-            for _, r in top.head(6).iterrows():
-                st.write(f"> {r.evidence_quote}  \n{r.source}, {r.date}, {r.service_category} {('[link](' + r.url + ')') if r.url else ''}")
-            if st.button("Summarise with AI (uses a shared free quota)") and llm_allowed():
-                from classify import MODEL, URL, get_key
-                import json, urllib.request
-                ctx = "\n".join(f"[{i}] {r.evidence_quote}" for i, (_, r) in enumerate(top.head(10).iterrows(), 1))
-                body = json.dumps({"model": MODEL, "max_tokens": 600, "reasoning_effort": "low", "messages": [
-                    {"role": "system", "content": "Answer ONLY from the numbered quotes. Cite as [n]. If they do not answer the question, say 'insufficient evidence'."},
-                    {"role": "user", "content": f"Question: {q}\nQuotes:\n{ctx}"}]}).encode()
-                try:
-                    h = {"Authorization": "Bearer " + get_key("GROQ_API_KEY"), "Content-Type": "application/json", "User-Agent": "discovery-engine/0.1"}
-                    st.info(json.load(urllib.request.urlopen(urllib.request.Request(URL, data=body, headers=h), timeout=60))["choices"][0]["message"]["content"])
-                    st.session_state["calls"] += 1; daily_counter()["n"] += 1
-                except Exception:
-                    st.warning("AI summary unavailable right now (free quota). The matching quotes above are the evidence.")
+    st.caption("Numbers are computed from the labelled table, not written by an AI. Every quote links to its source. "
+               "It refuses what the data cannot answer (timing, churn rates, other companies).")
+    st.session_state.setdefault("chat", [])
+    ex = ["What is the main barrier among people who did not rebook?", "What do people say about AC technicians not showing up?",
+          "Is no-show worse for cleaning than for AC?", "What percentage of customers churn within 90 days?"]
+    cols = st.columns(len(ex))
+    picked = next((e for c, e in zip(cols, ex) if c.button(e, key="ex" + e[:12])), None)
+    use_ai = st.checkbox("Reword the answer with AI (uses the shared free quota; numbers stay computed)", value=False)
+    q = st.chat_input("Ask about why customers do or do not book again") or picked
+    if q and len(st.session_state["chat"]) < 24:
+        res = ask(q)
+        if use_ai and res["intent"] in ("count", "compare") and llm_allowed():
+            try:
+                from classify import get_key
+                alt = phrase(q, res, get_key("GROQ_API_KEY"))
+                if alt:
+                    res["ai_text"] = alt; st.session_state["calls"] += 1; daily_counter()["n"] += 1
+            except Exception:
+                pass
+        st.session_state["chat"].append((q, res))
+    for qq, res in st.session_state["chat"]:
+        with st.chat_message("user"):
+            st.write(qq)
+        with st.chat_message("assistant"):
+            if res["intent"] == "refuse":
+                st.warning(res["text"])
+            else:
+                st.write(res["text"])
+                if res.get("ai_text"):
+                    st.info("AI rewording (every number is filled in by code; the computed answer above is the one to trust): " + res["ai_text"])
+            if res["filters"]:
+                st.caption("Filters used: " + ", ".join(f"{k}={'/'.join(map(str, v))}" for k, v in res["filters"].items() if not k.startswith("__")))
+            if res["intent"] == "count" and res["facts"]["table"]:
+                st.dataframe(pd.DataFrame(res["facts"]["table"]).rename(columns={"share": "share %", "lo": "range low", "hi": "range high"}), hide_index=True)
+            for n in res.get("notes", []):
+                st.caption(n)
+            for i, e in enumerate(res.get("evidence", []), 1):
+                st.write(f"**[{i}]** > {e['evidence_quote']}  \n{e['source']}, {e['date']}, {e['service_category']} {('[open original](' + e['url'] + ')') if e['url'] else ''}")
 
 with t4:
     st.subheader("Try it live")

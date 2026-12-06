@@ -86,3 +86,16 @@ Weights = published star share / our sample share (1-star 0.07, 5-star 1.8). Sho
 ## 7. Public demo
 
 `app.py` (Streamlit): pipeline and bias tab, findings with bias toggles and an "argue against" view, "Ask the evidence" (keyword retrieval with citations, optional AI summary that must cite quotes or say "insufficient evidence"), "Try it live" (labels pasted text and checks the quote is really in it), and this log. Data file `data/app_data.csv` holds labels, short evidence quotes and citation fields only, never full post text. Live LLM calls: 5 per visitor, 300 per day, with a graceful fallback.
+
+## 8. Evidence chatbot (RAG) design and test results
+
+**Design (challenged by an independent review before building):**
+- A rule-based router sends each question to `count`, `compare`, `search` or a named refusal. No AI is needed to route, so most turns cost no LLM call.
+- **Numbers are computed by code from the labelled table**, never written by a model. Every count shows how many posts state the field and how many are `unclear` (the base), a 95% range, and the measured agreement between two models on that field. A "top" claim is withheld when the top two ranges overlap.
+- Refusals: not_measurable (the data has no timing, so "within 90 days" and churn-rate questions cannot be answered; rebooking is unclear in 845 of 1,082 posts), out_of_scope (other companies, general questions), needs_full_text, low_n (fewer than 10 posts). Causal questions are answered as associations with an explicit note.
+- Search: BM25 over evidence quotes and labels with a synonym map from everyday words to labels, and a character-trigram fallback for typos. No embedding model: 1,082 short quotes do not justify one, and the hosting tier has no room for it.
+- Optional AI rewording writes only placeholders; the code fills the numbers and rejects any output containing a digit or a causal phrase. The computed answer is always shown first.
+- Public data holds short evidence quotes, never full post text, so "show the full review" is refused.
+
+**Tests (`rag_tests.py`, `data/out/rag_eval.csv`):** 13 questions covering counts, filters, search precision, a comparison that must say "cannot tell" when ranges overlap, and refusals. First run 10 of 13 passed; the three failures were router bugs (city and service-count questions routed wrongly, and a question matching only 6 posts was answered instead of refused). All 13 pass after fixing the router, not the tests.
+**Generalisation check:** 8 questions not used in tuning exposed 3 further bugs (a "how many mention refunds" question answered with all barriers; a "what percentage of Reddit posts rebooked" question filtered on the answer and returned a trivial 100%; "which city" was unsupported). All fixed. A sample of this size is small, so expect further router misses on phrasings not yet seen. `unclear` is high for city (122 of 152 delay posts do not state a city), which the answers state.
