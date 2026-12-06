@@ -8,3 +8,4 @@ data/clean.csv
 data/golden_blank.xlsx
 data/golden_human.xlsx
 data/smoke.jsonl
+data/golden_draft.xlsx
