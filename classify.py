@@ -14,9 +14,9 @@ import urllib.request
 from config import get_key
 from schema import FIELDS, FREE, UNCLEAR
 
-MODEL = "openai/gpt-oss-120b"  # llama-3.3-70b is not offered on this key
+MODEL = "openai/gpt-oss-20b"  # 120b silently drops items in big batches (7 of 20 returned); 20b returns all, ~2x faster
 URL = "https://api.groq.com/openai/v1/chat/completions"
-BATCH, TEXT_CAP, TPM = 12, 900, 8000
+BATCH, TEXT_CAP, TPM = 15, 700, 8000
 SUB_CITY = {"bangalore": "bengaluru", "hyderabad": "hyderabad", "delhi": "delhi_ncr", "gurgaon": "delhi_ncr", "noida": "delhi_ncr",
             "mumbai": "mumbai", "chennai": "chennai", "pune": "pune"}  # city subreddits: city is metadata, not a guess
 
@@ -61,7 +61,7 @@ def check(item, text):
 
 def call(batch, note=""):
     msg = [{"role": "system", "content": system_prompt() + note},
-           {"role": "user", "content": json.dumps([{"id": r["id"], "text": r["text"][:TEXT_CAP], "context": r.get("context", "")} for r in batch], ensure_ascii=False)}]
+           {"role": "user", "content": json.dumps([{"id": r["id"], "text": r["text"][:TEXT_CAP], "context": r.get("context", "")[:80]} for r in batch], ensure_ascii=False)}]
     body = json.dumps({"model": MODEL, "messages": msg, "temperature": 0, "max_tokens": 5000,
                        "reasoning_effort": "low", "response_format": {"type": "json_object"}}).encode()
     hdr = {"Authorization": "Bearer " + get_key("GROQ_API_KEY"), "Content-Type": "application/json", "User-Agent": "discovery-engine/0.1"}
@@ -69,7 +69,9 @@ def call(batch, note=""):
         try:
             r = urllib.request.urlopen(urllib.request.Request(URL, data=body, headers=hdr), timeout=120)
             j = json.load(r)
-            time.sleep(j["usage"]["total_tokens"] / (TPM / 60) * 1.1)  # stay under tokens-per-minute
+            left = int(r.headers.get("x-ratelimit-remaining-tokens", 0))
+            if left < j["usage"]["total_tokens"] * 1.3:  # token bucket nearly empty: wait for it to refill, else go straight on
+                time.sleep(j["usage"]["total_tokens"] / (TPM / 60) * 0.8)
             return json.loads(j["choices"][0]["message"]["content"]).get("items", [])
         except urllib.error.HTTPError as e:
             if e.code == 429:

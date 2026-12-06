@@ -9,3 +9,7 @@ data/golden_blank.xlsx
 data/golden_human.xlsx
 data/smoke.jsonl
 data/golden_draft.xlsx
+data/claude_batches/
+data/labelled_groq.jsonl
+data/groq_test.jsonl
+data/*.log
