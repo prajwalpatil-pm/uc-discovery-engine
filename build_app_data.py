@@ -3,7 +3,7 @@ import csv
 import json
 
 src = {r["id"]: r for r in csv.DictReader(open("data/clean.csv", encoding="utf-8"))}
-cols = ["id", "source", "date", "rating", "url", "doc_type", "context", "relevant", "reviewer_type", "trigger_event", "service_category", "city",
+cols = ["id", "source", "date", "rating", "url", "doc_type", "context", "relevant", "reviewer_type", "trigger_event", "service_category", "city", "household", "tenure", "discovery_channel",
         "rebook_platform", "rebook_same_pro_offline", "rebook_evidence", "barrier_primary", "off_app_alternative", "repeat_trigger",
         "unmet_need", "evidence_quote", "confidence"]
 n = 0

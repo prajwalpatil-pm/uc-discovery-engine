@@ -158,7 +158,10 @@ def search(q, filters, barrier_hint, k=8):
 
 def ask(q):
     """Return a result dict: intent, text (deterministic, safe), facts, evidence list, notes."""
+    from rag_brief import answer_brief, kind_of  # lazy import: rag_brief imports this module
     r = route(q); notes = []
+    if r["intent"] != "refuse" and kind_of(q):
+        return answer_brief(kind_of(q), q)
     if CAUSAL.search(q):
         notes.append("These are associations between what posters mention, not proof of cause.")
     if r["intent"] == "refuse":

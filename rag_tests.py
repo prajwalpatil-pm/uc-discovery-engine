@@ -1,4 +1,4 @@
-"""13 test questions for the evidence chatbot. Run: python rag_tests.py   Writes data/out/rag_eval.csv."""
+"""21 test questions for the evidence chatbot. Run: python rag_tests.py   Writes data/out/rag_eval.csv."""
 import csv
 
 from rag import ask
@@ -18,6 +18,14 @@ T = [
     ("What do people use instead of the app?", "count off-app", lambda r: r["intent"] == "count" and r["facts"]["group_by"] == "off_app_alternative"),
     ("Show me the full text of review ios:14708507812", "refuse needs_full_text", lambda r: r["intent"] == "refuse" and r["reason"] == "needs_full_text"),
     ("Tell me a joke", "refuse out_of_scope", lambda r: r["intent"] == "refuse" and r["reason"] == "out_of_scope"),
+    ("What do customers expect once a booking is complete?", "brief expect", lambda r: r.get("kind") == "expect" and any("inference" in r["text"] for _ in [0]) and r["tables"]),
+    ("How do they decide that a home service is needed, and when?", "brief decide", lambda r: r.get("kind") == "decide" and len(r["tables"]) == 2),
+    ("Who or what do they turn to when they need the same kind of service again, or a different one?", "brief turn_to", lambda r: r.get("kind") == "turn_to" and r["tables"]),
+    ("How do customers describe why they did or did not book again, in their own words?", "brief own_words", lambda r: r.get("kind") == "own_words" and len(r["evidence"]) >= 5),
+    ("What do they do outside the app: local providers, neighbours, family, WhatsApp groups?", "brief outside, states rarity", lambda r: r.get("kind") == "outside" and "barely appear" in r["text"]),
+    ("What separates customers who return from customers who do not, in their own accounts?", "brief separate, caveat", lambda r: r.get("kind") == "separate" and any("Association only" in n for n in r["notes"])),
+    ("How do these patterns differ by service category, city, household type and how the customer first found Urban Company?", "brief differ, states coverage gap", lambda r: r.get("kind") == "differ" and "cannot show patterns" in r["text"]),
+    ("What unmet needs emerge consistently across conversations?", "brief unmet", lambda r: r.get("kind") == "unmet" and len(r["tables"][0]["rows"]) >= 8),
 ]
 rows = []
 for q, what, ok in T:

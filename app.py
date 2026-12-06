@@ -121,6 +121,9 @@ with t3:
                 st.caption("Filters used: " + ", ".join(f"{k}={'/'.join(map(str, v))}" for k, v in res["filters"].items() if not k.startswith("__")))
             if res["intent"] == "count" and res["facts"]["table"]:
                 st.dataframe(pd.DataFrame(res["facts"]["table"]).rename(columns={"share": "share %", "lo": "range low", "hi": "range high"}), hide_index=True)
+            for tb in res.get("tables", []):
+                st.markdown("**" + tb["title"] + "**")
+                st.dataframe(pd.DataFrame(tb["rows"]), hide_index=True)
             for n in res.get("notes", []):
                 st.caption(n)
             for i, e in enumerate(res.get("evidence", []), 1):
