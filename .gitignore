@@ -5,3 +5,6 @@ data/sources/*.csv
 __pycache__/
 .venv/
 data/clean.csv
+data/golden_blank.xlsx
+data/golden_human.xlsx
+data/smoke.jsonl
