@@ -105,7 +105,7 @@ with t3:
                 alt = phrase(q, res, get_key("GROQ_API_KEY"))
                 if alt:
                     res["ai_text"] = alt; st.session_state["calls"] += 1; daily_counter()["n"] += 1
-            except Exception:
+            except (Exception, SystemExit):  # AI rewording is optional: fall back silently to the computed answer
                 pass
         st.session_state["chat"].append((q, res))
     for qq, res in st.session_state["chat"]:
@@ -181,10 +181,20 @@ with t4:
         if not llm_allowed():
             st.markdown('<div class="note"><span class="badge b-warn">▲ Limit reached</span><br>5 tries per visitor and a shared daily cap. Try the examples or come back later.</div>', unsafe_allow_html=True)
         else:
-            from classify import label
-            res = label([{"id": "live", "text": text[:900], "context": "", "query_or_sub": ""}])["live"]
-            st.session_state["calls"] += 1; daily_counter()["n"] += 1
-            if res["status"] != "ok":
+            from classify import get_key, label
+            res = None
+            if not get_key("GROQ_API_KEY"):
+                st.markdown('<div class="note"><span class="badge b-warn">▲ Not available</span><br>Live labelling is not switched on in this deployment. The Ask, Findings and Bias tabs work without it.</div>', unsafe_allow_html=True)
+            else:
+                try:
+                    with st.spinner("Labelling..."):
+                        res = label([{"id": "live", "text": text[:900], "context": "", "query_or_sub": ""}])["live"]
+                    st.session_state["calls"] += 1; daily_counter()["n"] += 1
+                except (Exception, SystemExit):  # free-tier quota or network problem: never show a stack trace to a visitor
+                    st.markdown('<div class="note"><span class="badge b-warn">▲ Busy</span><br>The free AI quota is used up right now. Try again in a minute, or use the other tabs.</div>', unsafe_allow_html=True)
+            if res is None:
+                pass
+            elif res["status"] != "ok":
                 st.markdown('<span class="badge b-bad">✕ Rejected</span> The engine could not produce a valid label for this text: ' + html.escape("; ".join(res.get("errors", []))), unsafe_allow_html=True)
             else:
                 q_ok = res["relevant"] == "no" or " ".join(res["evidence_quote"].lower().split()) in " ".join(text.lower().split())
