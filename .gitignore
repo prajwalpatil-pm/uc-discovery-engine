@@ -4,3 +4,4 @@ data/raw*
 data/sources/*.csv
 __pycache__/
 .venv/
+data/clean.csv
