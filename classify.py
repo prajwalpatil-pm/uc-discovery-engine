@@ -38,6 +38,8 @@ def norm(s):
 def check(item, text):
     """Return list of problems for one labelled item (empty = valid)."""
     bad = []
+    if item.get("relevant") == "no":  # other fields are overwritten with unclear by label(); only the quote rule applies
+        return ["relevant=no but an evidence_quote was given: if the text has evidence it is relevant"] if item.get("evidence_quote") else []
     for k, (_, allowed) in FIELDS.items():
         if k == "barrier_primary":
             continue
@@ -50,8 +52,6 @@ def check(item, text):
     if item.get("relevant") == "yes":
         if not q or norm(q) not in norm(text) or len(q.split()) > 25:
             bad.append("evidence_quote must be an exact substring of the text, max 25 words")
-    elif any(item.get(k) != UNCLEAR for k, (_, a) in FIELDS.items() if k not in ("relevant", "barrier_primary", "rebook_evidence")):
-        bad.append("relevant=no requires every other field unclear")
     return bad
 
 
@@ -97,6 +97,8 @@ def label(batch):
                 if problems:
                     errors[r["id"]] = problems
                 else:
+                    if it["relevant"] == "no":  # enforce in code, not by asking the model
+                        it = {**it, **{k: UNCLEAR for k in FIELDS}, "relevant": "no", "rebook_evidence": "none", "barriers": [UNCLEAR]}
                     out[r["id"]] = {**it, "status": "ok"}; pending.pop(r["id"])
         note = "\nYour previous answer had errors for some ids. Fix them: " + json.dumps(errors)[:1500]
     for rid in pending:

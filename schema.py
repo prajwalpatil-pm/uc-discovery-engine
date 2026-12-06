@@ -2,7 +2,7 @@
 UNCLEAR = "unclear"
 # field -> (question, allowed values). Every field allows "unclear".
 FIELDS = {
-    "relevant": ("Is the text about a customer's own experience booking home services?", ["yes", "no"]),
+    "relevant": ("Is this a first-hand account of the writer using, buying or trying to book Urban Company services or products? Answer yes for praise, complaints, app bugs, availability, support and product issues. Answer no only for ads and deals, generic discussion, advice about other topics, or posts that are not about the writer's own experience.", ["yes", "no"]),
     "reviewer_type": ("Who is writing?", ["first_time", "repeat", "long_term", "ex_customer", "provider", "non_customer", UNCLEAR]),
     "trigger_event": ("Was the post prompted by a specific incident or routine use?", ["incident", "routine", UNCLEAR]),
     "service_category": ("Which service?", ["cleaning", "plumbing", "electrician", "ac_appliance", "salon_beauty", "painting_carpentry", "pest_control", "multiple", "other", UNCLEAR]),
