@@ -78,3 +78,11 @@ Add your own corrections here after you edit `golden_human.xlsx`.
 | app_hassle | 5.0% (3.8-6.5) | 3.3% |
 
 Lower bounds on leakage (customers who left are mostly invisible): 13.7% of relevant items name an off-app alternative, rising to 34% (CI 27-43%) among those who say they did not rebook; only 0.5% say they rehired the same professional directly, which is a floor, not an estimate.
+
+### Star-reweighting (Play Store only; the App Store publishes no star histogram)
+
+Weights = published star share / our sample share (1-star 0.07, 5-star 1.8). Short unclassified reviews count as "no barrier". Each barrier touches 8-10% of reviews as sampled but only 1-2% once the star mix is matched to the published ratings (no_show_or_delay 9.6% to 1.6%, support_or_refund 9.4% to 1.6%, price 8.4% to 2.4%, quality 7.5% to 1.9%). Price moves from third to first, but counts are small (2 to 40 reviews per barrier), so the ordering is tentative. Caveat: the published ratings are lifetime and our sample covers 10 days; most raters leave no text, so text-based shares describe the people who write, not all customers (`data/out/play_barriers_reweighted.csv`).
+
+## 7. Public demo
+
+`app.py` (Streamlit): pipeline and bias tab, findings with bias toggles and an "argue against" view, "Ask the evidence" (keyword retrieval with citations, optional AI summary that must cite quotes or say "insufficient evidence"), "Try it live" (labels pasted text and checks the quote is really in it), and this log. Data file `data/app_data.csv` holds labels, short evidence quotes and citation fields only, never full post text. Live LLM calls: 5 per visitor, 300 per day, with a graceful fallback.

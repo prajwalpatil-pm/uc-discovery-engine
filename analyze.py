@@ -90,3 +90,20 @@ write("opportunities.csv", ["barrier", "n_items", "n_relevant", "share_of_releva
 
 print(f"labelled {len(lab)} | ok {len(ok)} | failed {len(lab) - len(ok)} | relevant {len(rel)} | no_rebook {len(no_rebook)}")
 print(open(f"{OUT}/opportunities.csv", encoding="utf-8").read())
+
+
+# 6. Play Store barrier shares re-weighted to the published star mix.
+# Weight per star = published share / sample share. Short unclassified rows count as "no barrier" (they name none).
+pub = {int(r["stars"]): float(r["published_pct"]) for r in csv.DictReader(open(f"{OUT}/play_vs_published.csv"))}
+play = [r for r in src.values() if r["source"] == "playstore"]
+samp = {s: sum(r["rating"] == str(s) for r in play) / len(play) * 100 for s in range(1, 6)}
+w = {s: pub[s] / samp[s] for s in pub}
+bar = {r["id"]: (r["barrier_primary"] if r["relevant"] == "yes" else "none") for r in ok}
+tot_w = sum(w[int(r["rating"])] for r in play)
+rows = []
+for b in sorted({v for v in bar.values()} - {"none", "unclear"}):
+    hit = [r for r in play if bar.get(r["id"]) == b]
+    rows.append([b, len(hit), round(100 * len(hit) / len(play), 1), round(100 * sum(w[int(r["rating"])] for r in hit) / tot_w, 1)])
+rows.sort(key=lambda r: -r[1])
+write("play_barriers_reweighted.csv", ["barrier", "n_rows", "share_of_all_play_reviews_unweighted_pct", "share_reweighted_to_published_stars_pct"], rows)
+print("play reweighted:", [(r[0], r[2], r[3]) for r in rows[:5]])

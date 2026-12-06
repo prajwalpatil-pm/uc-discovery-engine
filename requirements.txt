@@ -1,5 +1,3 @@
-requests
-pandas
 streamlit
-google-play-scraper
-openpyxl
+pandas
+requests

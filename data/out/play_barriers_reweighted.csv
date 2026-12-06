@@ -1,0 +1,9 @@
+barrier,n_rows,share_of_all_play_reviews_unweighted_pct,share_reweighted_to_published_stars_pct
+no_show_or_delay,40,9.6,1.6
+support_or_refund,39,9.4,1.6
+price,35,8.4,2.4
+quality,31,7.5,1.9
+app_hassle,15,3.6,1.1
+trust_or_safety,7,1.7,0.2
+provider_changes,2,0.5,0.8
+took_offline,0,0.0,0.0
