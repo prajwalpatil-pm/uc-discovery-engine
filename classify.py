@@ -5,6 +5,7 @@
 import argparse
 import csv
 import json
+import random
 import re
 import time
 import urllib.error
@@ -123,7 +124,10 @@ def main():
         done = {json.loads(l)["id"] for l in open(a.out, encoding="utf-8")}
     except FileNotFoundError:
         done = set()
-    rows = [r for r in rows if r["id"] not in done][: a.max]
+    rows = [r for r in rows if r["id"] not in done]
+    if not a.ids:
+        random.Random(7).shuffle(rows)  # fixed seed: any stopping point is a fair mix of sources
+    rows = rows[: a.max]
     print(f"{len(rows)} rows to label -> {a.out}")
     for i in range(0, len(rows), BATCH):
         res = label(rows[i:i + BATCH])

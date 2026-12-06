@@ -1,0 +1,7 @@
+barrier,n_items,n_relevant,share_of_relevant_pct,ci_low,ci_high,n_among_no_rebook,n_no_rebook,share_of_no_rebook_pct,n_sources,flag
+no_show_or_delay,3,22,13.6,4.7,33.3,3,14,21.4,2,low n
+app_hassle,2,22,9.1,2.5,27.8,2,14,14.3,2,low n
+price,2,22,9.1,2.5,27.8,2,14,14.3,1,low n
+quality,2,22,9.1,2.5,27.8,2,14,14.3,2,low n
+support_or_refund,2,22,9.1,2.5,27.8,2,14,14.3,2,low n
+trust_or_safety,2,22,9.1,2.5,27.8,2,14,14.3,2,low n
